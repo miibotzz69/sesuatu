@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Untuk Kamu</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: radial-gradient(ellipse at center, #0ff 0%, #000 100%);
+      color: white;
+      font-family: 'Poppins', sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      overflow: hidden;
+      text-align: center;
+    }
+
+    .container {
+      max-width: 600px;
+      background: rgba(255, 255, 255, 0.05);
+      padding: 40px;
+      border-radius: 20px;
+      backdrop-filter: blur(15px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      box-shadow: 0 0 30px rgba(0, 255, 255, 0.4);
+    }
+
+    h1 {
+      font-size: 2rem;
+      margin-bottom: 20px;
+      color: #fff;
+    }
+
+    p {
+      font-size: 1.2rem;
+      line-height: 1.5;
+      color: #cff;
+    }
+
+    .btn {
+      margin-top: 30px;
+      padding: 12px 25px;
+      font-size: 1rem;
+      border: none;
+      border-radius: 30px;
+      background: #0ff;
+      color: #000;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .btn:hover {
+      background: #fff;
+      color: #0ff;
+      box-shadow: 0 0 15px #0ff;
+    }
+
+    .fade {
+      opacity: 0;
+      transition: opacity 1s ease;
+    }
+
+    .fade.show {
+      opacity: 1;
+    }
+
+    .heart {
+      font-size: 3rem;
+      color: #ff5e78;
+      animation: beat 1s infinite;
+    }
+
+    @keyframes beat {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.2); }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1 id="title">Sayang...</h1>
+    <p id="message">Aku mau ngomong sesuatu yang penting banget...</p>
+    <button class="btn" onclick="next()">Lanjut</button>
+  </div>
+
+  <script>
+    const messages = [
+      "Tapi janji ya, jangan marah dulu...",
+      "Aku udah mikir lama banget soal ini...",
+      "Dan akhirnya aku mutusin buat jujur ke kamu...",
+      "KAMU... terlalu manis 😩❤️‍🔥",
+      "Serius deh, tiap hari aku mikirnya cuma kamu aja...",
+      "Kamu tuh kayak charger 100W buat hidup aku ⚡",
+      "Makasih ya udah hadir, udah sabar, udah sayang aku...",
+      "Kalau aku nyebelin, bilang ya... Biar aku bisa peluk kamu 🥹🤍",
+      "Intinya...",
+      "AKU SAYANG KAMU, GAK PAKE SYARAT 🫶",
+      "❤️"
+    ];
+
+    const title = document.getElementById('title');
+    const msg = document.getElementById('message');
+    const btn = document.querySelector('.btn');
+    let i = 0;
+
+    function next() {
+      if (i < messages.length) {
+        msg.classList.remove('show');
+        setTimeout(() => {
+          msg.innerHTML = messages[i] === "❤️" ? `<div class="heart">❤️</div>` : messages[i];
+          msg.classList.add('show');
+          i++;
+        }, 500);
+      } else {
+        btn.style.display = "none";
+        title.innerText = "Sekian dulu ya, Cintaku 😘";
+        msg.innerHTML = "Kalau kamu senyum sekarang, berarti kamu juga sayang aku 😍";
+      }
+    }
+
+    // Initial fade-in
+    setTimeout(() => {
+      msg.classList.add('show');
+    }, 200);
+  </script>
+</body>
+</html>
